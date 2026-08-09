@@ -67,7 +67,7 @@ export default function Hero() {
 
           <div className="mt-8 flex items-center gap-4 text-muted-foreground">
             <a
-              href="https://github.com/muhammadaliwebs"
+              href="https://github.com/muhammadalimern"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
