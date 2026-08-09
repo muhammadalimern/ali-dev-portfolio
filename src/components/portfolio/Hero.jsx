@@ -3,7 +3,7 @@ import { ArrowRight, Mail, Github, Linkedin, Download } from "lucide-react";
 
 const CV_URL =
   "https://drive.google.com/file/d/1bGNMrSY8tdDUiqVOUurMAthJLs9ZydDq/view?usp=sharing";
-import profile from "@/assets/profile2.jpg";
+import profile from "@/assets/profile3.webp";
 
 export default function Hero() {
   return (
