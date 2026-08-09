@@ -70,6 +70,7 @@ export default function Hero() {
               href="https://github.com/muhammadaliwebs"
               target="_blank"
               rel="noreferrer"
+              aria-label="GitHub"
               className="hover:text-foreground transition-colors"
             >
               <Github size={20} />
@@ -78,6 +79,7 @@ export default function Hero() {
               href="https://linkedin.com/in/muhammad-ali-mern"
               target="_blank"
               rel="noreferrer"
+              aria-label="LinkedIn"
               className="hover:text-foreground transition-colors"
             >
               <Linkedin size={20} />
@@ -86,6 +88,7 @@ export default function Hero() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadalimehboob54@gmail.com"
               target="_blank"
               rel="noreferrer"
+              aria-label="Email"
             >
               <Mail size={20} />
             </a>
