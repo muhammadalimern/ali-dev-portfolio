@@ -20,7 +20,7 @@ const channels = [
     icon: Linkedin,
     label: "LinkedIn",
     value: "linkedin.com/in/muhammad-ali-mern",
-    href: "www.linkedin.com/in/muhammad-ali-mern",
+    href: "https://www.linkedin.com/in/muhammad-ali-mern",
   },
 ];
 
@@ -32,7 +32,12 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -53,27 +58,37 @@ export default function Contact() {
       .then(() => {
         setSent(true);
         setSending(false);
-        setForm({ name: "", email: "", message: "" });
+
+        setForm({
+          name: "",
+          email: "",
+          message: "",
+        });
+
         setTimeout(() => setSent(false), 4000);
       })
       .catch((err) => {
         console.error("EmailJS error:", err);
         setError(true);
         setSending(false);
+
         setTimeout(() => setError(false), 4000);
       });
   };
 
   return (
-    <section id="contact" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Heading */}
         <div className="text-center mb-14">
           <p className="text-sm text-primary font-medium tracking-widest uppercase">
             Contact
           </p>
+
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold">
-            Let's <span className="text-gradient">work together</span>
+            Let&apos;s <span className="text-gradient">work together</span>
           </h2>
+
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind or just want to say hi? My inbox is always
             open.
@@ -81,11 +96,12 @@ export default function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
+          {/* Contact Channels */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-4"
+            className="space-y-4 min-w-0"
           >
             {channels.map((c) => (
               <a
@@ -93,32 +109,40 @@ export default function Contact() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-card border border-border hover:-translate-y-0.5 hover:shadow-elegant transition-all"
+                className="flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-card border border-border hover:-translate-y-0.5 hover:shadow-elegant transition-all min-w-0"
               >
-                <div className="h-12 w-12 rounded-xl bg-gradient-primary flex items-center justify-center text-primary-foreground">
+                {/* Icon */}
+                <div className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-xl bg-gradient-primary flex items-center justify-center text-primary-foreground">
                   <c.icon size={20} />
                 </div>
-                <div>
+
+                {/* Text */}
+                <div className="min-w-0 flex-1">
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">
                     {c.label}
                   </p>
-                  <p className="font-medium">{c.value}</p>
+
+                  <p className="font-medium text-[13px] sm:text-sm md:text-base whitespace-nowrap overflow-hidden">
+                    {c.value}
+                  </p>
                 </div>
               </a>
             ))}
           </motion.div>
 
+          {/* Contact Form */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-gradient-card border border-border rounded-2xl p-6 space-y-4"
+            className="bg-gradient-card border border-border rounded-2xl p-6 space-y-4 min-w-0"
           >
             <div>
               <label htmlFor="name" className="text-sm text-muted-foreground">
                 Name
               </label>
+
               <input
                 id="name"
                 required
@@ -128,10 +152,12 @@ export default function Contact() {
                 placeholder="Your name"
               />
             </div>
+
             <div>
               <label htmlFor="email" className="text-sm text-muted-foreground">
                 Email
               </label>
+
               <input
                 id="email"
                 type="email"
@@ -142,6 +168,7 @@ export default function Contact() {
                 placeholder="you@example.com"
               />
             </div>
+
             <div>
               <label
                 htmlFor="message"
@@ -149,6 +176,7 @@ export default function Contact() {
               >
                 Message
               </label>
+
               <textarea
                 id="message"
                 required
@@ -159,6 +187,7 @@ export default function Contact() {
                 placeholder="Tell me about your project..."
               />
             </div>
+
             <button
               type="submit"
               disabled={sending}
@@ -172,7 +201,8 @@ export default function Contact() {
                 "Sending..."
               ) : (
                 <>
-                  <Send size={16} /> Send Message
+                  <Send size={16} />
+                  Send Message
                 </>
               )}
             </button>
