@@ -13,8 +13,8 @@ const channels = [
   {
     icon: Github,
     label: "GitHub",
-    value: "github.com/muhammadaliwebs",
-    href: "https://github.com/muhammadaliwebs",
+    value: "github.com/muhammadalimern",
+    href: "https://github.com/muhammadalimern",
   },
   {
     icon: Linkedin,
