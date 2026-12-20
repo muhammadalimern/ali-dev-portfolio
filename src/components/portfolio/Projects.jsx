@@ -13,8 +13,8 @@ import table from "@/assets/project-table-generator.png";
 import student from "@/assets/project-student-report-card.png";
 import producthub from "@/assets/producthub_crud_portfolio_banner.png";
 import bulb from "@/assets/project-bulb-toggle.png";
-import veloura from "@/assets/project-veloura.png";
-import Nexora from "@/assets/project-nexora.png";
+import veloura from "@/assets/project-Veloura.png";
+import Nexora from "@/assets/project-Nexora.png";
 import Careora from "@/assets/project-careora.png";
 import Emberline from "@/assets/project-emberline.png";
 
